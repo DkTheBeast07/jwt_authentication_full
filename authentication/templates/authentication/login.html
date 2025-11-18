@@ -1,0 +1,22 @@
+{% extends 'authentication/base.html' %}
+
+{% block title %}Login - JWT Auth{% endblock %}
+
+{% block content %}
+<h2>Login</h2>
+<form method="post">
+    {% csrf_token %}
+    <div class="form-group">
+        <label for="{{ form.username.id_for_label }}">Username:</label>
+        {{ form.username }}
+    </div>
+    <div class="form-group">
+        <label for="{{ form.password.id_for_label }}">Password:</label>
+        {{ form.password }}
+    </div>
+    <button type="submit" class="btn">Login</button>
+</form>
+<div class="link">
+    <p>Don't have an account? <a href="{% url 'register_page' %}">Register here</a></p>
+</div>
+{% endblock %}

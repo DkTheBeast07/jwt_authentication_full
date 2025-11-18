@@ -1,0 +1,52 @@
+# JWT Authentication Project Dependencies
+#
+# This file lists all Python packages required for the JWT authentication Django project.
+# It includes core Django packages, REST framework components, security libraries,
+# and development/testing tools.
+#
+# Purpose:
+# - Define exact package versions for consistent deployments
+# - Include all runtime and development dependencies
+# - Support both development and production environments
+# - Enable easy dependency management and updates
+#
+# Installation:
+#   pip install -r requirements.txt
+#
+# Categories:
+# - Core Framework: Django and REST framework
+# - Authentication: JWT token handling and security
+# - Configuration: Environment variable management
+# - Security: CORS handling and validation
+# - Development: Testing and code quality tools
+# - Deployment: Production server support
+
+# Core Django Framework
+Django==5.2
+
+# Django REST Framework for API development
+djangorestframework==3.14.0
+
+# JWT token authentication for secure API access
+djangorestframework-simplejwt==5.3.0
+
+# Environment variable management for configuration
+python-decouple==3.8
+
+# CORS handling for cross-origin API requests
+django-cors-headers==4.3.1
+
+# Image processing support for user avatars
+Pillow==10.0.1
+
+# Test coverage reporting
+coverage==7.3.2
+
+# Test data generation with realistic fake data
+factory-boy==3.3.0
+
+# Modern testing framework with fixtures
+pytest-django==4.5.2
+
+# Production WSGI server for deployment
+gunicorn==21.2.0

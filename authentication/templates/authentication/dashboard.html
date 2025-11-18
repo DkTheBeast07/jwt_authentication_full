@@ -1,0 +1,28 @@
+{% extends 'authentication/base.html' %}
+
+{% block title %}Dashboard - JWT Auth{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h2>Welcome to Dashboard</h2>
+    <div class="user-info">
+        <h3>Hello, {{ user.username }}!</h3>
+        <p>You are successfully logged in.</p>
+        <p><strong>User ID:</strong> {{ user.id }}</p>
+        <p><strong>Email:</strong> {{ user.email|default:"Not provided" }}</p>
+        <p><strong>Full Name:</strong> {{ user.first_name }} {{ user.last_name }}</p>
+        <p><strong>Date Joined:</strong> {{ user.date_joined|date:"M d, Y" }}</p>
+        {% if profile.bio %}
+            <p><strong>Bio:</strong> {{ profile.bio }}</p>
+        {% endif %}
+        {% if profile.phone %}
+            <p><strong>Phone:</strong> {{ profile.phone }}</p>
+        {% endif %}
+    </div>
+    <a href="{% url 'profile_edit' %}" class="btn" style="display: inline-block; text-decoration: none; margin-bottom: 1rem;">Edit Profile</a>
+    <form method="post" action="{% url 'logout_page' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn logout-btn">Logout</button>
+    </form>
+</div>
+{% endblock %}

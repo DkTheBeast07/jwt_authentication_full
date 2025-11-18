@@ -1,0 +1,65 @@
+# pyproject.toml - Project Configuration File
+# This file contains configuration settings for various Python development tools
+
+# Black formatter configuration
+[tool.black]
+# Maximum line length before wrapping
+line-length = 88
+# Target Python version
+target-version = ['py311']
+# Files to include in formatting
+include = '\.pyi?$'
+# Directories to exclude from formatting
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+  | migrations
+)/
+'''
+
+# isort import sorting configuration 
+[tool.isort]
+# Use Black-compatible settings
+profile = "black"
+# Import grouping style
+multi_line_output = 3
+# Match Black's line length
+line_length = 88
+# Custom import sections
+known_django = "django"
+known_first_party = "authentication,jwt_auth"
+# Import section ordering
+sections = ["FUTURE","STDLIB","DJANGO","THIRDPARTY","FIRSTPARTY","LOCALFOLDER"]
+
+# Coverage.py test coverage configuration
+[tool.coverage.run]
+# Base directory for coverage analysis
+source = "."
+# Paths to exclude from coverage
+omit = [
+    "*/migrations/*",
+    "*/venv/*", 
+    "*/env/*",
+    "manage.py",
+    "*/settings/*",
+    "*/tests/*",
+    "*/__pycache__/*",
+]
+
+# Coverage reporting configuration
+[tool.coverage.report]
+# Lines to exclude from coverage calculations
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError", 
+    "raise NotImplementedError",
+]

@@ -1,0 +1,75 @@
+# Docker Compose Configuration for JWT Authentication Project
+#
+# This file defines a multi-container Docker application for the JWT authentication system.
+# It includes the Django web application, Redis for caching, and Nginx for reverse proxy.
+#
+# Purpose:
+# - Orchestrate multiple containers for complete application stack
+# - Provide development and production deployment options
+# - Handle service dependencies and networking
+# - Manage persistent data with volumes
+# - Enable easy scaling and load balancing
+#
+# Services:
+# - web: Django application server
+# - redis: Caching and session storage
+# - nginx: Reverse proxy and static file serving
+#
+# Features:
+# - Automatic service discovery and networking
+# - Persistent volume storage for data
+# - Environment variable configuration
+# - Port mapping for external access
+# - Service health checks and dependencies
+#
+# Usage:
+#   Development: docker-compose up
+#   Production: docker-compose -f docker-compose.yml -f docker-compose.prod.yml up
+#   Background: docker-compose up -d
+#   Rebuild: docker-compose up --build
+#
+# Volumes:
+# - static_volume: Shared static files between web and nginx
+# - media_volume: User uploaded files
+#
+# Networks:
+# - Default bridge network for service communication
+
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+      - static_volume:/app/staticfiles
+      - media_volume:/app/media
+    environment:
+      - DEBUG=True
+      - SECRET_KEY=your-secret-key-here
+      - DATABASE_URL=sqlite:///db.sqlite3
+    depends_on:
+      - redis
+    command: python manage.py runserver 0.0.0.0:8000
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+      - static_volume:/app/staticfiles
+      - media_volume:/app/media
+    depends_on:
+      - web
+
+volumes:
+  static_volume:
+  media_volume:
